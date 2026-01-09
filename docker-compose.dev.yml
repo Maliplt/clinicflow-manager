@@ -1,0 +1,96 @@
+# ============================================
+# ClinicFlow Manager - Docker Compose
+# Development Environment (with hot-reload)
+# ============================================
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7
+    container_name: clinicflow-mongodb-dev
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: clinicflow
+    volumes:
+      - mongodb_dev_data:/data/db
+    networks:
+      - clinicflow-dev-network
+
+  # Mongo Express - Database UI
+  mongo-express:
+    image: mongo-express:latest
+    container_name: clinicflow-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin123
+      ME_CONFIG_MONGODB_URL: mongodb://admin:admin123@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin123
+    depends_on:
+      - mongodb
+    networks:
+      - clinicflow-dev-network
+
+  # NestJS Backend (Development with volume mount)
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.dev
+    container_name: clinicflow-backend-dev
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      MONGODB_URI: mongodb://admin:admin123@mongodb:27017/clinicflow?authSource=admin
+      JWT_SECRET: clinicflow-dev-secret-key-change-in-production-min-32-chars
+      JWT_EXPIRES_IN: 15m
+      JWT_REFRESH_SECRET: clinicflow-dev-refresh-secret-change-in-production-min-32-chars
+      JWT_REFRESH_EXPIRES_IN: 7d
+      CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - ./server/src:/app/src
+      - ./server/package.json:/app/package.json
+    depends_on:
+      - mongodb
+    networks:
+      - clinicflow-dev-network
+
+  # Next.js Frontend (Development with volume mount)
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.dev
+    container_name: clinicflow-frontend-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    volumes:
+      - ./client/src:/app/src
+      - ./client/public:/app/public
+      - ./client/package.json:/app/package.json
+    depends_on:
+      - backend
+    networks:
+      - clinicflow-dev-network
+
+# Volumes
+volumes:
+  mongodb_dev_data:
+    driver: local
+
+# Networks
+networks:
+  clinicflow-dev-network:
+    driver: bridge

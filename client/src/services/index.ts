@@ -1,0 +1,10 @@
+export { authService } from './auth.service';
+export { patientService } from './patient.service';
+export { appointmentService } from './appointment.service';
+export { taskService } from './task.service';
+export { userService } from './user.service';
+export { notificationService } from './notification.service';
+export { dashboardService } from './dashboard.service';
+export { departmentService } from './department.service';
+export { employeeService } from './employee.service';
+export { workflowService } from './workflow.service';
