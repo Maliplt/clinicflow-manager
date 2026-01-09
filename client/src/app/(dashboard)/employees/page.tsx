@@ -55,7 +55,7 @@ export default function EmployeesPage() {
     setOpenDropdownId(null);
     if (confirm(`${employee.firstName} ${employee.lastName} adlı çalışanı silmek istediğinize emin misiniz?`)) {
       try {
-        await employeeService.delete(employee._id);
+        await employeeService.terminate(employee._id);
         fetchEmployees();
       } catch (error) {
         console.error('Delete error:', error);

@@ -198,3 +198,243 @@ tmp/
 temp/
 *.tmp
 *.temp
+
+# ============================================
+# SECURITY - Sensitive Data Protection
+# ============================================
+
+# Private keys and certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.ppk
+
+# Secrets and credentials
+*.secret
+*.secrets
+secrets/
+.secrets/
+credentials/
+.credentials/
+**/secrets.json
+**/credentials.json
+**/service-account*.json
+**/firebase-adminsdk*.json
+
+# API keys and tokens
+api_keys.txt
+api-keys.txt
+tokens.txt
+auth_tokens.txt
+*.token
+.tokens/
+
+# Database files and dumps
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+*.accdb
+database-backup/
+db-backup/
+backups/
+*.bak
+
+# MongoDB specific
+*.bson
+mongodump/
+mongoexport/
+
+# Password files
+*.password
+*.passwords
+passwords.txt
+htpasswd
+.htpasswd
+
+# Configuration with sensitive data
+config.local.js
+config.local.ts
+config.local.json
+*.local.config.*
+settings.local.*
+
+# AWS
+.aws/
+aws-credentials
+*.aws
+
+# Google Cloud
+.gcloud/
+gcloud-credentials.json
+application_default_credentials.json
+
+# Azure
+.azure/
+azure-credentials.json
+
+# SSH
+.ssh/
+
+# GPG
+.gnupg/
+*.gpg
+secring.*
+
+# Docker secrets
+docker-compose.override.yml
+docker-compose.local.yml
+.docker/
+
+# Kubernetes secrets
+*-secret.yaml
+*-secret.yml
+*.kubeconfig
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+
+# Ansible
+*.vault
+.vault_pass
+vault_password_file
+
+# JWT secrets
+jwt.secret
+jwt-secret.*
+
+# Session files
+sessions/
+.sessions/
+
+# Cache with potential sensitive data
+.cache/
+__pycache__/
+*.pyc
+
+# Uploaded files (may contain user data)
+uploads/
+uploaded/
+user-uploads/
+attachments/
+
+# Export files
+exports/
+*.csv
+*.xlsx
+!sample*.csv
+!example*.csv
+
+# Patient/Medical data (HIPAA compliance)
+patient-data/
+medical-records/
+health-data/
+phi/
+pii/
+
+# Audit logs with sensitive info
+audit-logs/
+audit/
+
+# Error reports with stack traces
+error-reports/
+crash-reports/
+*.crash
+
+# Heap dumps and core dumps
+*.hprof
+core.*
+*.core
+heapdump-*
+*.heapsnapshot
+
+# IntelliJ/WebStorm specific sensitive files
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/dictionaries
+.idea/shelf
+
+# VS Code settings that might contain paths
+.vscode/settings.json
+.vscode/launch.json
+
+# Test data with real information
+test-data/real/
+fixtures/real/
+**/real-data/
+
+# Postman environments with secrets
+*.postman_environment.json
+!*.postman_environment.example.json
+
+# Newman reports
+newman/
+
+# Sentry/Error tracking
+.sentryclirc
+
+# Personal notes and documentation
+NOTES*.md
+TODO*.md
+PERSONAL*.md
+PRIVATE*.md
+my-notes/
+
+# Backup files
+*.backup
+*.bkp
+*.old
+
+# Archive files that might contain sensitive data
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+!*.zip.example
+
+# Log files with potential sensitive data
+*.log.*
+debug.log
+error.log
+access.log
+
+# Memory/Performance profiling
+*.prof
+*.profile
+profiles/
+
+# License files (personal)
+license.key
+*.license
+
+# macOS
+.AppleDouble
+.LSOverride
+Icon?
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
